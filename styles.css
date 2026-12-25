@@ -86,10 +86,10 @@ h1 {
   background-repeat: no-repeat;
   opacity: .66;
 }
-#camera, #effects { position: absolute; inset: 0; width: 100%; height: 100%; }
+#camera, #effects, #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 #camera { object-fit: cover; }
 #camera.mirrored { transform: scaleX(-1); }
-#effects { pointer-events: none; }
+#effects, #scene { pointer-events: none; }
 .stage-bar, .stage-readout { position: absolute; z-index: 2; }
 .stage-bar {
   inset: .95rem 1rem auto;
@@ -141,8 +141,11 @@ h1 {
   transform: scaleX(0);
   transform-origin: left;
 }
+#charge[data-technique="blue"] { background: linear-gradient(90deg, #3777e8, #a7deff); }
+#charge[data-technique="red"] { background: linear-gradient(90deg, #d72955, #ffadba); }
+#charge[data-technique="dual"] { background: linear-gradient(90deg, #6dafff, #ff7392); }
 
-.actions { display: flex; gap: .55rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .55rem; }
 button {
   min-height: 44px;
   padding: .58rem .8rem;
@@ -166,6 +169,11 @@ button:disabled { opacity: .66; cursor: wait; }
   button:not(:disabled):hover { filter: brightness(1.14); }
 }
 #status { margin-top: .5rem; min-height: 2.9em; font-size: .82rem; }
+#record[data-recording] { border-color: #ec8ea7; color: #ffc2d2; background: #462035; }
+#record-status { margin: .45rem 0; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+#recording { padding: .75rem; border: 1px solid var(--edge); border-radius: .55rem; background: var(--panel); }
+#recording-preview { display: block; width: 100%; max-height: 18rem; background: #100b18; }
+#download { display: inline-block; padding: .65rem 0 .15rem; color: #e4b8ff; font-size: .88rem; }
 
 .instructions {
   padding: .85rem .95rem;

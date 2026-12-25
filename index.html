@@ -12,11 +12,12 @@
     <header class="intro">
       <p class="series">咒術迴戰 <span>／</span> 五條悟</p>
       <h1>虛式<span class="title-dot">・</span><span class="title-purple">茈</span></h1>
-      <p class="subtitle">以雙指融合「蒼」與「赫」，甩腕釋放茈。</p>
+      <p class="subtitle">單指蓄力，雙指併攏，蓄滿自動釋放「茈」。</p>
     </header>
 
     <section class="stage" aria-label="術式預覽">
       <video id="camera" autoplay muted playsinline hidden></video>
+      <canvas id="scene" width="576" height="768" aria-hidden="true"></canvas>
       <canvas id="effects" width="576" height="768" aria-hidden="true"></canvas>
       <div class="stage-bar">
         <span id="mode">手勢示範</span>
@@ -32,16 +33,22 @@
       <div class="actions">
         <button id="start" class="primary" type="button">啟用相機</button>
         <button id="demo" type="button">重播示範</button>
+        <button id="record" type="button" hidden>開始錄影</button>
       </div>
       <p id="status" role="status">目前播放手勢示範。相機影像會在裝置上處理。</p>
+      <p id="record-status" role="status" hidden></p>
+      <div id="recording" hidden>
+        <video id="recording-preview" controls playsinline preload="metadata" aria-label="錄影預覽"></video>
+        <a id="download" download>下載影片</a>
+      </div>
     </div>
 
     <section class="instructions" aria-labelledby="guide-title">
       <h2 id="guide-title">施術手勢</h2>
       <ol>
-        <li class="blue"><span class="technique">蒼</span><span>伸出食指，點亮藍色咒力。</span></li>
-        <li class="red"><span class="technique">赫</span><span>伸出中指，點亮紅色咒力。</span></li>
-        <li class="purple"><span class="technique">茈</span><span>食指和中指併攏蓄力，朝想發射的方向甩腕。</span></li>
+        <li class="blue"><span class="technique">蒼</span><span>伸出食指，為藍色咒力蓄力。</span></li>
+        <li class="red"><span class="technique">赫</span><span>伸出中指，為紅色咒力蓄力。</span></li>
+        <li class="purple"><span class="technique">茈</span><span>併攏食指與中指，讓指尖朝向目標。蓄滿會自動發射。</span></li>
       </ol>
     </section>
     <footer>同人手勢特效 · <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/web_js">MediaPipe</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></footer>
