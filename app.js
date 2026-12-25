@@ -11,6 +11,7 @@ const demo = document.querySelector("#demo");
 const flip = document.querySelector("#flip");
 const mode = document.querySelector("#mode");
 const gesture = document.querySelector("#gesture");
+const charge = document.querySelector("#charge");
 const status = document.querySelector("#status");
 
 let stream;
@@ -23,7 +24,15 @@ let effect = new GestureEffect();
 let demoStarted = performance.now();
 let lastVideoTime = -1;
 let lastInference = -Infinity;
-const hints = { idle: "將一隻手放進畫面", tips: "食指藍光・中指紅光", merging: "紅藍光融合", charged: "蓄力中・甩腕發射", flight: "光球飛出" };
+const hints = {
+  idle: "將一隻手放進畫面",
+  tips: "蒼・赫　食指與中指併攏",
+  merging: "蒼與赫正在融合",
+  charged: "虛式・茈　蓄力中",
+  ready: "虛式・茈　蓄力完成，甩腕釋放",
+  flight: "虛式・茈　釋放",
+  burst: "虛式・茈　爆裂",
+};
 
 async function loadModelBytes() {
   // Use the existing local model when bundled with the site. Pages can fall back to Google's copy.
@@ -62,13 +71,13 @@ function releaseCamera() {
   flip.hidden = true;
 }
 
-function showDemo(message = "目前是模擬手勢。開啟相機後，影像在裝置上處理。") {
+function showDemo(message = "目前播放手勢示範。相機影像會在裝置上處理。") {
   session++;
   releaseCamera();
   effect = new GestureEffect();
   view = "demo";
   demoStarted = performance.now();
-  mode.textContent = "示範";
+  mode.textContent = "手勢示範";
   start.textContent = "啟用相機";
   start.disabled = false;
   status.textContent = message;
@@ -159,7 +168,7 @@ function demoPose(elapsed) {
   const height = canvas.height;
   const size = 0.22 * Math.min(width, height);
   const close = Math.max(0, Math.min(1, (elapsed - 0.40) / 0.50));
-  const flick = Math.max(0, Math.min(1, (elapsed - 2.25) / 0.15));
+  const flick = Math.max(0, Math.min(1, (elapsed - 2.72) / 0.15));
   const center = [width * (0.41 + 0.11 * flick), height * (0.57 - 0.06 * flick)];
   const halfGap = size * (0.55 - 0.47 * close);
   const angle = flick * 0.85;
@@ -173,18 +182,29 @@ function demoPose(elapsed) {
 
 function drawDemoGuides(pose) {
   const { tips, size } = pose;
-  const heel = [(tips[0][0] + tips[1][0]) / 2, tips[1][1] + size * 1.22];
-  context.strokeStyle = "#b79cd079";
-  context.lineWidth = size * 0.035;
+  const x = (tips[0][0] + tips[1][0]) / 2;
+  const y = (tips[0][1] + tips[1][1]) / 2;
+  context.save();
+  context.globalCompositeOperation = "destination-over";
+  context.strokeStyle = "#b79cda80";
+  context.lineWidth = size * 0.021;
   context.lineCap = "round";
+  context.lineJoin = "round";
+  context.beginPath();
+  context.moveTo(x - size * 0.22, y + size * 1.27);
+  context.quadraticCurveTo(x - size * 0.7, y + size * 0.88, x - size * 0.47, y + size * 0.62);
+  context.quadraticCurveTo(x - size * 0.36, y + size * 0.50, x - size * 0.28, y + size * 0.73);
+  context.quadraticCurveTo(x + size * 0.73, y + size * 0.57, x + size * 0.32, y + size * 1.18);
+  context.stroke();
   for (const [index, tip] of tips.entries()) {
     const offset = index ? 1 : -1;
     context.beginPath();
-    context.moveTo(...heel);
-    context.lineTo(tip[0] + offset * size * 0.16, tip[1] + size * 0.62);
+    context.moveTo(x + offset * size * 0.24, y + size * 0.78);
+    context.lineTo(tip[0] + offset * size * 0.11, tip[1] + size * 0.42);
     context.lineTo(...tip);
     context.stroke();
   }
+  context.restore();
 }
 
 function tick(ms) {
@@ -193,12 +213,12 @@ function tick(ms) {
   const now = ms / 1000;
   let simulated;
   if (view === "demo") {
-    if (ms - demoStarted > 3850) {
+    if (ms - demoStarted > 4350) {
       effect = new GestureEffect();
       demoStarted = ms;
     }
     const elapsed = Math.max(0, (ms - demoStarted) / 1000);
-    simulated = elapsed < 2.52 ? demoPose(elapsed) : null;
+    simulated = elapsed < 2.99 ? demoPose(elapsed) : null;
     effect.update(simulated, now);
   } else if (view === "camera" && video.readyState >= 2 && video.videoWidth) {
     if (video.currentTime !== lastVideoTime && ms - lastInference >= 30) {
@@ -218,11 +238,15 @@ function tick(ms) {
   if (view === "loading") {
     context.clearRect(0, 0, canvas.width, canvas.height);
     gesture.textContent = "等待相機與模型";
+    charge.style.transform = "scaleX(0)";
     return;
   }
   drawEffect(context, canvas.width, canvas.height, effect, now);
   if (simulated) drawDemoGuides(simulated);
-  if (gesture.textContent !== hints[effect.phase]) gesture.textContent = hints[effect.phase];
+  const progress = effect.phase === "charged" ? effect.chargeProgress(now) : 0;
+  const phase = progress === 1 ? "ready" : effect.isBursting(now) ? "burst" : effect.phase;
+  if (gesture.textContent !== hints[phase]) gesture.textContent = hints[phase];
+  charge.style.transform = `scaleX(${progress})`;
 }
 
 start.addEventListener("click", () => view === "camera" ? showDemo() : startCamera(facing));

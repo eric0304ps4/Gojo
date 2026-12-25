@@ -3,33 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#11101b">
-  <title>指尖光球</title>
+  <meta name="theme-color" content="#100b18">
+  <title>虛式・茈｜五條悟手勢特效</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <main>
-    <header>
-      <h1>指尖光球</h1>
-      <p>併攏食指和中指蓄力，再甩腕發射。</p>
+    <header class="intro">
+      <p class="series">咒術迴戰 <span>／</span> 五條悟</p>
+      <h1>虛式<span class="title-dot">・</span><span class="title-purple">茈</span></h1>
+      <p class="subtitle">以雙指融合「蒼」與「赫」，甩腕釋放茈。</p>
     </header>
 
-    <section class="stage" aria-label="光球預覽">
+    <section class="stage" aria-label="術式預覽">
       <video id="camera" autoplay muted playsinline hidden></video>
       <canvas id="effects" width="576" height="768" aria-hidden="true"></canvas>
       <div class="stage-bar">
-        <span id="mode">示範</span>
+        <span id="mode">手勢示範</span>
         <button id="flip" type="button" hidden>切換鏡頭</button>
       </div>
-      <p id="gesture" class="gesture" aria-hidden="true">食指藍光・中指紅光</p>
+      <div class="stage-readout" aria-hidden="true">
+        <p id="gesture">術式順轉「蒼」・術式反轉「赫」</p>
+        <div class="charge-track"><span id="charge"></span></div>
+      </div>
     </section>
 
-    <div class="actions">
-      <button id="start" class="primary" type="button">啟用相機</button>
-      <button id="demo" type="button">重播示範</button>
+    <div class="controls">
+      <div class="actions">
+        <button id="start" class="primary" type="button">啟用相機</button>
+        <button id="demo" type="button">重播示範</button>
+      </div>
+      <p id="status" role="status">目前播放手勢示範。相機影像會在裝置上處理。</p>
     </div>
-    <p id="status" role="status">目前是模擬手勢。開啟相機後，影像在裝置上處理。</p>
-    <footer><a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/web_js">MediaPipe</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></footer>
+
+    <section class="instructions" aria-labelledby="guide-title">
+      <h2 id="guide-title">施術手勢</h2>
+      <ol>
+        <li class="blue"><span class="technique">蒼</span><span>伸出食指，點亮藍色咒力。</span></li>
+        <li class="red"><span class="technique">赫</span><span>伸出中指，點亮紅色咒力。</span></li>
+        <li class="purple"><span class="technique">茈</span><span>食指和中指併攏蓄力，朝想發射的方向甩腕。</span></li>
+      </ol>
+    </section>
+    <footer>同人手勢特效 · <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/web_js">MediaPipe</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></footer>
   </main>
   <script type="module" src="./app.js"></script>
 </body>
