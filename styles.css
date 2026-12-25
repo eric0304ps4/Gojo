@@ -1,0 +1,47 @@
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  color: #f5f2ff;
+  background: #11101b;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 0; }
+main {
+  width: min(100%, 32rem);
+  margin: 0 auto;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(1.25rem, env(safe-area-inset-bottom));
+}
+header { padding: 0 .125rem 1.125rem; }
+h1 { margin: 0 0 .35rem; font-size: clamp(1.8rem, 6vw, 2.5rem); line-height: 1.16; letter-spacing: -.04em; }
+p { margin: 0; }
+header p, #status { color: #c5bdd7; line-height: 1.55; }
+.stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: min(62vh, 35rem);
+  height: min(62svh, 35rem);
+  min-height: 14rem;
+  border: 1px solid #4c3d6d;
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at 50% 44%, #292043, #181526 55%, #12101c);
+}
+#camera, #effects { position: absolute; inset: 0; width: 100%; height: 100%; }
+#camera { object-fit: cover; }
+#camera.mirrored { transform: scaleX(-1); }
+#effects { pointer-events: none; }
+.stage-bar { position: absolute; inset: .75rem .75rem auto; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+#mode, .gesture { background: #151220e8; border: 1px solid #786295; border-radius: 2rem; color: #f3eaff; font-size: .8125rem; }
+#mode { padding: .38rem .7rem; }
+.gesture { position: absolute; bottom: .75rem; left: 50%; transform: translateX(-50%); padding: .4rem .7rem; white-space: nowrap; }
+.actions { display: flex; gap: .625rem; margin-top: .875rem; }
+button { min-height: 44px; padding: .62rem .85rem; font: inherit; font-weight: 700; color: #f5f2ff; background: #262037; border: 1px solid #655278; border-radius: .75rem; cursor: pointer; }
+button.primary { flex: 1; background: #d6b6ff; border-color: #e0c9ff; color: #1e102d; }
+button:focus-visible, a:focus-visible { outline: 2px solid #efdcff; outline-offset: 3px; }
+button:disabled { opacity: .64; cursor: wait; }
+#status { margin-top: .7rem; min-height: 2.75em; font-size: .875rem; }
+footer { margin-top: .625rem; font-size: .75rem; color: #a79bb9; }
+a { color: inherit; }

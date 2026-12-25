@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11101b">
+  <title>指尖光球</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>指尖光球</h1>
+      <p>併攏食指和中指蓄力，再甩腕發射。</p>
+    </header>
+
+    <section class="stage" aria-label="光球預覽">
+      <video id="camera" autoplay muted playsinline hidden></video>
+      <canvas id="effects" width="576" height="768" aria-hidden="true"></canvas>
+      <div class="stage-bar">
+        <span id="mode">示範</span>
+        <button id="flip" type="button" hidden>切換鏡頭</button>
+      </div>
+      <p id="gesture" class="gesture" aria-hidden="true">食指藍光・中指紅光</p>
+    </section>
+
+    <div class="actions">
+      <button id="start" class="primary" type="button">啟用相機</button>
+      <button id="demo" type="button">重播示範</button>
+    </div>
+    <p id="status" role="status">目前是模擬手勢。開啟相機後，影像在裝置上處理。</p>
+    <footer><a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/web_js">MediaPipe</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
