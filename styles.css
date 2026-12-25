@@ -146,7 +146,7 @@ h1 {
 #charge[data-technique="dual"] { background: linear-gradient(90deg, #6dafff, #ff7392); }
 
 .actions { display: flex; flex-wrap: wrap; gap: .55rem; }
-button {
+button, .music-link {
   min-height: 44px;
   padding: .58rem .8rem;
   font: inherit;
@@ -157,6 +157,7 @@ button {
   border-radius: .45rem;
   cursor: pointer;
 }
+.music-link { display: inline-flex; align-items: center; text-decoration: none; }
 button.primary {
   flex: 1;
   color: #170d25;
@@ -166,7 +167,7 @@ button.primary {
 button:focus-visible, a:focus-visible { outline: 2px solid #efdcff; outline-offset: 3px; }
 button:disabled { opacity: .66; cursor: wait; }
 @media (hover: hover) {
-  button:not(:disabled):hover { filter: brightness(1.14); }
+  button:not(:disabled):hover, .music-link:hover { filter: brightness(1.14); }
 }
 #status { margin-top: .5rem; min-height: 2.9em; font-size: .82rem; }
 #record[data-recording] { border-color: #ec8ea7; color: #ffc2d2; background: #462035; }
